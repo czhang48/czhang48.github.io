@@ -428,17 +428,14 @@ em.ink::after {
 .js em.ink::after { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s var(--ease-io) .55s; }
 .js em.ink.in::after { clip-path: inset(0 0 0 0); }
 
-/* ── every text link reads as a link: an amber underline that darkens on hover ── */
-.hero__statement a, .hero__body a, .hero__facts a, .pub h3 a, .rows p a, .sec-note a {
-  background: none; border-bottom: 0; padding-bottom: 0;
-  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: .2em;
-  transition: color .3s, text-decoration-color .3s;
+/* ── text links: coloured so they read as links, and an underline that draws in on hover
+   (the same gesture as the paper titles) ── */
+.hero__statement a, .hero__body a, .hero__facts a, .rows p a, .sec-note a {
+  color: var(--accent-deep); text-decoration: none; border-bottom: 0; padding-bottom: 1px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .7s var(--ease), color .3s;
 }
-.hero__statement a:hover, .hero__body a:hover, .hero__facts a:hover, .pub h3 a:hover, .rows p a:hover, .sec-note a:hover {
-  color: var(--accent-deep); text-decoration-color: var(--accent-deep); background: none;
-}
-.rows p a { color: inherit; }
-.rows--path p a { color: var(--ink); }
+.hero__statement a:hover, .hero__body a:hover, .hero__facts a:hover, .rows p a:hover, .sec-note a:hover { background-size: 100% 1.5px; }
 
 /* ── reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
