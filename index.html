@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheng Zhang — Reinforcement Learning &amp; Decision-Making</title>
+<meta name="description" content="Cheng Zhang is a Ph.D. student in Operations Research at NC State University, interested in reinforcement learning, large language models and generative AI.">
+<meta property="og:title" content="Cheng Zhang — Reinforcement Learning & Decision-Making">
+<meta property="og:description" content="Ph.D. student in Operations Research at NC State University. Reinforcement learning, large language models, generative AI.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23E3A535'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">Cheng Zhang</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#top">About</a>
+    <a href="#papers">Papers</a>
+    <a href="#research">Research</a>
+    <a href="#news">News</a>
+    <a href="#off">Life</a>
+  </nav>
+  <a class="nav__cta" href="#contact">Say hello</a>
+</header>
+
+<main>
+
+<!-- ───────────── HERO + ABOUT ───────────── -->
+<section class="hero" id="top">
+  <canvas class="hero__canvas" id="swarm" aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow" data-in style="--d:300">Ph.D. student · Operations Research · NC State University</p>
+        <h1 class="hero__name" id="name">Cheng Zhang</h1>
+        <p class="hero__statement" data-in style="--d:650">I&rsquo;m a Ph.D. student in Operations Research at NC State University, working with Dr. Mengmeng Zhu, and a teaching assistant for a Python programming course. Before this I earned a master&rsquo;s in computer science at NC State and a bachelor&rsquo;s in software engineering at Nankai University.</p>
+        <p class="hero__body" data-in style="--d:800">I&rsquo;m broadly interested in reinforcement learning, large language models and generative AI, and curious about how learning systems make decisions.</p>
+        <dl class="hero__facts" data-in style="--d:950">
+          <div><dt>Recent work</dt><dd>Multi-agent RL, RL post-training for image generation, behavioral modeling, federated learning</dd></div>
+          <div><dt>Latest</dt><dd><a href="#papers">A new preprint on what RL post-training teaches text-to-image models</a></dd></div>
+        </dl>
+        <div class="hero__links" data-in style="--d:1100">
+          <a class="btn btn--solid" href="#papers">Papers <span>↓</span></a>
+          <a class="btn" href="https://scholar.google.com/citations?user=R2Ls-r0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span>↗</span></a>
+          <a class="btn" href="mailto:czhang48@ncsu.edu">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/cheng-zhang-0ba57b315" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="wall" id="wall" aria-label="Photos of Cheng">
+        <figure class="pin" style="--x:0%; --y:1%; --w:40%; --r:-5deg; --ar:1.3333; --i:1"><img src="assets/life/beach.webp" alt="A selfie with friends on a beach at sunset" draggable="false"></figure>
+        <figure class="pin" style="--x:59%; --y:3%; --w:40%; --r:4deg; --ar:1.3333; --i:2"><img src="assets/life/birthday.webp" alt="A birthday celebration with friends" draggable="false"></figure>
+        <figure class="pin pin--main" style="--x:22%; --y:15%; --w:55%; --r:-1.5deg; --ar:.8; --i:0; --m:.22"><img src="assets/portrait.webp" alt="Cheng Zhang standing in a gallery in front of a painting of a white dog" draggable="false"></figure>
+        <figure class="pin" style="--x:0%; --y:58%; --w:27%; --r:4deg; --ar:.75; --i:3"><img src="assets/life/desk.webp" alt="Cheng at a desk, looking down" draggable="false"></figure>
+        <figure class="pin" style="--x:31%; --y:74%; --w:37%; --r:-3deg; --ar:1.3333; --i:4"><img src="assets/life/night-street.webp" alt="Cheng on a palm-lined street at night" draggable="false"></figure>
+        <figure class="pin" style="--x:68%; --y:61%; --w:32%; --r:5deg; --ar:1.3333; --i:5"><img src="assets/life/night-friends.webp" alt="With friends outdoors at night" draggable="false"></figure>
+      </div>
+    </div>
+
+    <div class="hud" data-in style="--d:1300" aria-hidden="true">
+      <span class="hud__dot"></span>
+      <span>Fig. 0 · live</span>
+      <span><b id="hud-n">0</b> agents</span>
+      <span>coverage <b id="hud-cov">0%</b></span>
+      <span>battery <b id="hud-bat">0%</b></span>
+      <span class="hud__msg" id="hud-msg">Move your cursor. You are the target.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PUBLICATIONS ───────────── -->
+<section class="papers wrap" id="papers">
+  <header class="sec-head" data-head>
+    <span class="sec-idx">01</span>
+    <h2 data-split>Papers</h2>
+    <span class="sec-note"><a href="https://scholar.google.com/citations?user=R2Ls-r0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></span>
+  </header>
+
+  <ol class="pubs">
+    <li class="pub" data-reveal>
+      <div class="pub__meta"><span class="chip chip--accent">arXiv</span><span>2026</span></div>
+      <div class="pub__body">
+        <h3><a href="https://arxiv.org/abs/2611.33316" target="_blank" rel="noopener" data-cursor="Read">What Does RL Post-Training Teach Text-to-Image Models? A Skill-Wise Analysis of Flow-GRPO</a></h3>
+        <p><u>Cheng Zhang</u>, Jiesong Liu</p>
+      </div>
+      <a class="pub__go" href="https://arxiv.org/abs/2611.33316" target="_blank" rel="noopener" aria-label="Open on arXiv">↗</a>
+    </li>
+    <li class="pub" data-reveal>
+      <div class="pub__meta"><span class="chip chip--ghost">Under review</span><span>2026</span></div>
+      <div class="pub__body">
+        <h3 class="pub__held">A new paper on energy-aware multi-agent reinforcement learning</h3>
+        <p><u>Cheng Zhang</u>, Mengmeng Zhu · title shared after review</p>
+      </div>
+    </li>
+    <li class="pub" data-reveal>
+      <div class="pub__meta"><span class="chip">ACC</span><span>2026</span></div>
+      <div class="pub__body">
+        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11616325/" target="_blank" rel="noopener" data-cursor="Read">Energy-Aware Multi-UAV Cooperative Target Search via Reinforcement Learning for Balanced Energy Consumption</a></h3>
+        <p><u>Cheng Zhang</u>, Mengmeng Zhu · American Control Conference, pp. 2118&ndash;2123</p>
+      </div>
+      <a class="pub__go" href="https://ieeexplore.ieee.org/abstract/document/11616325/" target="_blank" rel="noopener" aria-label="Open on IEEE Xplore">↗</a>
+    </li>
+    <li class="pub" data-reveal>
+      <div class="pub__meta"><span class="chip">IDETC</span><span>2026</span></div>
+      <div class="pub__body">
+        <h3><a href="https://par.nsf.gov/biblio/10708147" target="_blank" rel="noopener" data-cursor="Read">Cumulative Prospect Theory-Based Framework for Modeling and Predicting EV Charging Behavior Integrating Battery Degradation</a></h3>
+        <p><u>Cheng Zhang</u>, Karen B. Chen, Mengmeng Zhu · ASME IDETC-CIE</p>
+      </div>
+      <a class="pub__go" href="https://par.nsf.gov/biblio/10708147" target="_blank" rel="noopener" aria-label="Open in the NSF public access repository">↗</a>
+    </li>
+    <li class="pub" data-reveal>
+      <div class="pub__meta"><span class="chip">WiOpt</span><span>2026</span></div>
+      <div class="pub__body">
+        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11568230/" target="_blank" rel="noopener" data-cursor="Read">When the Server Steps In: Calibrated Updates for Fair Federated Learning</a></h3>
+        <p>Tianrun Yu, Kaixiang Zhao, <u>Cheng Zhang</u>, Anjun Gao, Yueyang Quan, Zhuqing Liu, Minghong Fang</p>
+      </div>
+      <a class="pub__go" href="https://ieeexplore.ieee.org/abstract/document/11568230/" target="_blank" rel="noopener" aria-label="Open on IEEE Xplore">↗</a>
+    </li>
+  </ol>
+</section>
+
+<!-- ───────────── RESEARCH ───────────── -->
+<section class="research wrap" id="research">
+  <header class="sec-head" data-head>
+    <span class="sec-idx">02</span>
+    <h2 data-split>Research</h2>
+    <span class="sec-note">Four threads, one question:<br>how should learning systems decide?</span>
+  </header>
+
+  <div class="stack" id="stack">
+
+    <article class="card card--oat" style="--n:0">
+      <div class="card__text">
+        <span class="eyebrow">01 · Multi-agent RL</span>
+        <h3>Cooperation on a <em class="ink">battery budget</em></h3>
+        <p>A team of UAVs searching an area shares one scarce resource: energy. I design multi-agent RL methods that treat energy as part of cooperation itself. <strong>EN-QMIX</strong> (ACC 2026) brings battery state into what each agent observes, which actions it may take, and how the team is rewarded, reaching 15&ndash;20% higher coverage than QMIX with more balanced energy use and fewer collisions. A follow-up paper is under review.</p>
+        <ul class="tags"><li>QMIX</li><li>MADDPG</li><li>CTDE</li><li>PyTorch</li><li>Ray RLlib</li></ul>
+      </div>
+      <div class="card__viz">
+        <figure class="fig">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Three agents tracing search paths across a grid">
+            <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="currentColor" opacity=".28"/></pattern></defs>
+            <rect width="320" height="200" fill="url(#dots)"/>
+            <path class="draw" pathLength="1" d="M20,160 C60,150 70,100 110,105 S170,150 200,120 S260,60 296,72"/>
+            <path class="draw" pathLength="1" style="--dd:.15s" d="M20,40 C70,30 90,70 130,60 S190,20 230,40 S280,110 300,132"/>
+            <path class="draw" pathLength="1" style="--dd:.3s" d="M40,188 C80,180 120,168 150,176 S230,190 258,164 S272,150 282,168"/>
+            <g class="pop" style="--dd:1.5s"><circle cx="296" cy="72" r="9" class="ring" pathLength="1" stroke-dasharray=".8 1"/><circle cx="296" cy="72" r="3.5" class="agent"/></g>
+            <g class="pop" style="--dd:1.65s"><circle cx="300" cy="132" r="9" class="ring" pathLength="1" stroke-dasharray=".55 1"/><circle cx="300" cy="132" r="3.5" class="agent"/></g>
+            <g class="pop" style="--dd:1.8s"><circle cx="282" cy="168" r="9" class="ring" pathLength="1" stroke-dasharray=".3 1"/><circle cx="282" cy="168" r="3.5" class="agent"/></g>
+          </svg>
+          <figcaption>Fig. 1 · Each agent carries its own battery. The team has to cover the map anyway.</figcaption>
+        </figure>
+        <p class="stat"><b>15&ndash;20%</b><span>higher coverage than QMIX<br>EN-QMIX, ACC 2026</span></p>
+      </div>
+    </article>
+
+    <article class="card card--sage" style="--n:1">
+      <div class="card__text">
+        <span class="eyebrow">02 · Generative models</span>
+        <h3>What does RL post-training actually <em class="ink">teach?</em></h3>
+        <p>RL post-training with Flow-GRPO lifts Stable Diffusion 3.5-M from 0.63 to 0.95 on GenEval. Is the model learning new skills, or getting more reliable at ones it already had? Scoring 180k+ generated images with per-skill pass@k, we find the gain splits in two: <strong>sharpening</strong> on four of six skills, and genuine <strong>unlocking</strong> on spatial relations.</p>
+        <ul class="tags"><li>Flow-GRPO</li><li>SD 3.5-M</li><li>pass@k</li><li>GenEval</li></ul>
+        <a class="link" href="https://arxiv.org/abs/2611.33316" target="_blank" rel="noopener" data-cursor="Read">arXiv:2611.33316 <span>↗</span></a>
+      </div>
+      <div class="card__viz">
+        <figure class="fig">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Schematic pass@k curves: the base model reaches 0.69 at k=32, the post-trained model reaches 1.00">
+            <path class="axis" d="M40,20 V170 H304"/>
+            <g class="ticks"><path d="M50,170v4M98,170v4M146,170v4M194,170v4M242,170v4M290,170v4"/></g>
+            <g class="lbl" text-anchor="middle"><text x="50" y="186">1</text><text x="98" y="186">2</text><text x="146" y="186">4</text><text x="194" y="186">8</text><text x="242" y="186">16</text><text x="290" y="186">32</text><text x="34" y="34" text-anchor="end">1.0</text><text x="34" y="174" text-anchor="end">0</text></g>
+            <path class="draw draw--muted" pathLength="1" d="M50,142 C110,112 200,82 290,73.4"/>
+            <path class="draw draw--accent" pathLength="1" style="--dd:.25s" d="M50,62 C88,36 150,31 290,30"/>
+            <g class="pop" style="--dd:1.5s"><circle cx="290" cy="73.4" r="3.5" class="agent"/><text class="lbl-strong" x="282" y="92" text-anchor="end">base · 0.69</text></g>
+            <g class="pop" style="--dd:1.7s"><circle cx="290" cy="30" r="3.5" class="agent agent--accent"/><text class="lbl-strong" x="282" y="48" text-anchor="end">post-trained · 1.00</text></g>
+          </svg>
+          <figcaption>Fig. 2 · pass@k on spatial relations (schematic; values at k = 32 are measured).</figcaption>
+        </figure>
+        <p class="stat"><b><span data-count="0.69" data-to="1.00">1.00</span></b><span>pass@32 on spatial relations,<br>up from 0.69 before post-training</span></p>
+      </div>
+    </article>
+
+    <article class="card card--heather" style="--n:2">
+      <div class="card__text">
+        <span class="eyebrow">03 · Behavioral modeling</span>
+        <h3>How people <em class="ink">really</em> decide when to charge</h3>
+        <p>EV drivers are not expected-utility maximizers. I model charging decisions under battery degradation with <strong>Cumulative Prospect Theory</strong>, fitting a model per driver on real-world charging logs to predict charging over a three-day horizon. The goal is charging infrastructure planned around the way people behave, not the way they are assumed to.</p>
+        <ul class="tags"><li>Cumulative Prospect Theory</li><li>Battery degradation</li><li>Real-world logs</li></ul>
+      </div>
+      <div class="card__viz">
+        <figure class="fig">
+          <svg viewBox="0 0 320 200" role="img" aria-label="A prospect-theory value function: concave for gains, steeper and convex for losses">
+            <path class="axis" d="M20,100 H300 M160,16 V186"/>
+            <path class="axis axis--dash" d="M70,163 L250,37"/>
+            <path class="draw draw--accent" pathLength="1" d="M160,100 C185,62 240,48 300,42"/>
+            <path class="draw draw--accent" pathLength="1" style="--dd:.2s" d="M160,100 C148,150 90,176 20,184"/>
+            <g class="pop" style="--dd:1.3s"><circle cx="160" cy="100" r="3.5" class="agent"/></g>
+            <g class="lbl"><text x="298" y="116" text-anchor="end">gains</text><text x="22" y="92">losses</text><text x="168" y="24">value</text><text x="168" y="116">reference point</text></g>
+          </svg>
+          <figcaption>Fig. 3 · A prospect-theory value function. Losses loom larger than gains.</figcaption>
+        </figure>
+        <p class="stat"><b>3-day</b><span>prediction horizon, per-driver models<br>IDETC 2026</span></p>
+      </div>
+    </article>
+
+    <article class="card card--butter" style="--n:3">
+      <div class="card__text">
+        <span class="eyebrow">04 · Federated learning</span>
+        <h3>Fairness, when the <em class="ink">server</em> steps in</h3>
+        <p>Federated models can end up unfair to the groups their clients serve. <strong>EquFL</strong> adds a debiasing step on the server: a calibrated update that works independently of the aggregation rule and of the fairness metric you care about. We track utility and four fairness metrics round by round against FedAvg.</p>
+        <ul class="tags"><li>Federated learning</li><li>Fairness</li><li>Server-side calibration</li></ul>
+      </div>
+      <div class="card__viz">
+        <figure class="fig">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Six clients send updates to a central server, which applies a calibrated correction">
+            <g class="spokes">
+              <path class="draw" pathLength="1" d="M280,100 L174,100"/><path class="draw" pathLength="1" style="--dd:.08s" d="M220,160 L167,112"/>
+              <path class="draw" pathLength="1" style="--dd:.16s" d="M100,160 L153,112"/><path class="draw" pathLength="1" style="--dd:.24s" d="M40,100 L146,100"/>
+              <path class="draw" pathLength="1" style="--dd:.32s" d="M100,40 L153,88"/><path class="draw" pathLength="1" style="--dd:.4s" d="M220,40 L167,88"/>
+            </g>
+            <g class="clients"><circle cx="280" cy="100" r="7"/><circle cx="220" cy="160" r="7"/><circle cx="100" cy="160" r="7"/><circle cx="40" cy="100" r="7"/><circle cx="100" cy="40" r="7"/><circle cx="220" cy="40" r="7"/></g>
+            <circle cx="160" cy="100" r="26" class="halo"/>
+            <circle cx="160" cy="100" r="11" class="agent"/>
+            <g class="lbl"><text x="160" y="148" text-anchor="middle">server</text><text x="280" y="124" text-anchor="middle">client</text></g>
+          </svg>
+          <figcaption>Fig. 4 · The server applies a calibrated update, whatever the aggregation rule.</figcaption>
+        </figure>
+        <p class="stat"><b>4</b><span>fairness metrics tracked per round<br>EquFL, WiOpt 2026</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ───────────── NEWS + PATH ───────────── -->
+<section class="duo wrap" id="news">
+  <div class="duo__col">
+    <header class="sec-head sec-head--sm" data-head>
+      <span class="sec-idx">03</span>
+      <h2 data-split>News</h2>
+    </header>
+    <ul class="rows">
+      <li data-reveal><time>Nov 2026</time><p>New preprint on <a href="https://arxiv.org/abs/2611.33316" target="_blank" rel="noopener">what RL post-training teaches text-to-image models</a> is on arXiv.</p></li>
+      <li data-reveal><time>Aug 2026</time><p>Started my Ph.D. in Operations Research at NC State, and began TA-ing a Python programming course (ISE 435/535).</p></li>
+      <li data-reveal><time>Aug 2026</time><p>Our paper on <a href="https://par.nsf.gov/biblio/10708147" target="_blank" rel="noopener">modeling EV charging behavior</a> is published at ASME IDETC-CIE.</p></li>
+      <li data-reveal><time>Jun 2026</time><p><a href="https://ieeexplore.ieee.org/abstract/document/11568230/" target="_blank" rel="noopener">Calibrated updates for fair federated learning</a> appears at WiOpt 2026.</p></li>
+      <li data-reveal><time>May 2026</time><p><a href="https://ieeexplore.ieee.org/abstract/document/11616325/" target="_blank" rel="noopener">EN-QMIX</a> appears at the American Control Conference, and I graduated with a Master of Computer Science from NC State.</p></li>
+      <li data-reveal><time>Feb 2025</time><p>Joined Dr. Mengmeng Zhu&rsquo;s group as a graduate research assistant.</p></li>
+    </ul>
+  </div>
+
+  <div class="duo__col" id="path">
+    <header class="sec-head sec-head--sm" data-head>
+      <span class="sec-idx">04</span>
+      <h2 data-split>Path</h2>
+    </header>
+    <ul class="rows rows--path">
+      <li data-reveal><time>2026 &mdash; 2029<br><small>expected</small></time><p><strong>Ph.D., Operations Research</strong>NC State University · advised by Dr. Mengmeng Zhu · University Graduate Fellowship award, 2026</p></li>
+      <li data-reveal><time>2026 &mdash; now</time><p><strong>Teaching Assistant, ISE 435/535</strong>NC State University · a course on Python and pandas</p></li>
+      <li data-reveal><time>2025 &mdash; now</time><p><strong>Graduate Research Assistant</strong>NC State University · multi-agent RL and behavioral modeling</p></li>
+      <li data-reveal><time>2024 &mdash; 2026</time><p><strong>Master of Computer Science</strong>NC State University</p></li>
+      <li data-reveal><time>2020 &mdash; 2024</time><p><strong>B.E., Software Engineering</strong>Nankai University, Tianjin</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────────── LIFE ───────────── -->
+<section class="off wrap" id="off">
+  <header class="sec-head" data-head>
+    <span class="sec-idx">05</span>
+    <h2 data-split>Life</h2>
+    <span class="sec-note">Music, courts, videos, photos</span>
+  </header>
+
+  <div class="off__grid">
+    <p class="off__lede" data-split>Things I do simply because I <em>love</em> them.</p>
+
+    <div class="hobbies">
+      <article class="hobby" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>
+        <h3>Music</h3>
+        <p>I sing and play the piano, and I love Billie Eilish&rsquo;s songs.</p>
+      </article>
+      <article class="hobby" data-reveal style="--d:70">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9.5" cy="9" rx="5.5" ry="6.5" transform="rotate(-40 9.5 9)"/><path d="M13.7 14 20 21"/><circle cx="19" cy="5" r="1.8"/></svg>
+        <h3>Badminton &amp; tennis</h3>
+        <p>I play both for fun. Still an amateur at each.</p>
+      </article>
+      <a class="hobby hobby--link" href="https://space.bilibili.com/89304449" target="_blank" rel="noopener" data-reveal style="--d:140" data-cursor="Watch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z"/></svg>
+        <h3>Science videos</h3>
+        <p>I make explainer videos on Bilibili, on a channel called <span lang="zh">拆开看看</span>. <span class="arrow">↗</span></p>
+      </a>
+      <article class="hobby" data-reveal style="--d:210">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+        <h3>Photography</h3>
+        <p>I like taking photos when I travel. A few are below.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PHOTOS ───────────── -->
+<section class="gallery wrap" id="photos" aria-label="Photography">
+  <div class="gallery__head">
+    <h3>Bangkok &amp; New York</h3>
+    <p class="eyebrow">Street photos · 2026</p>
+  </div>
+  <div class="g-rows">
+    <div class="g-row">
+      <figure class="shot" style="--ar:1.5; --d:0" data-reveal><div class="shot__img"><img src="assets/photos/bangkok-traffic-sm.webp" srcset="assets/photos/bangkok-traffic-sm.webp 1000w, assets/photos/bangkok-traffic.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="Rush-hour traffic filling a wide Bangkok avenue" loading="lazy"></div><figcaption><b>Bangkok</b><span>Rush hour</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.293; --d:90" data-reveal><div class="shot__img"><img src="assets/photos/bangkok-scooter-sm.webp" srcset="assets/photos/bangkok-scooter-sm.webp 1000w, assets/photos/bangkok-scooter.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A rider on a green scooter passing a pink wall" loading="lazy"></div><figcaption><b>Bangkok</b><span>Scooter, pink wall</span></figcaption></figure>
+      <figure class="shot" style="--ar:0.6665; --d:180" data-reveal><div class="shot__img"><img src="assets/photos/bangkok-delivery-sm.webp" srcset="assets/photos/bangkok-delivery-sm.webp 667w, assets/photos/bangkok-delivery.webp 1333w" sizes="(max-width:700px) 100vw, 20vw" alt="A motorbike stacked high with yellow boxes" loading="lazy"></div><figcaption><b>Bangkok</b><span>Delivery</span></figcaption></figure>
+    </div>
+    <div class="g-row">
+      <figure class="shot" style="--ar:1.48; --d:0" data-reveal><div class="shot__img"><img src="assets/photos/nyc-skyline-sm.webp" srcset="assets/photos/nyc-skyline-sm.webp 1000w, assets/photos/nyc-skyline.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="The Lower Manhattan skyline across the water" loading="lazy"></div><figcaption><b>New York</b><span>Lower Manhattan</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.5; --d:90" data-reveal><div class="shot__img"><img src="assets/photos/nyc-taxi-sm.webp" srcset="assets/photos/nyc-taxi-sm.webp 1000w, assets/photos/nyc-taxi.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A yellow taxi passing through the frame" loading="lazy"></div><figcaption><b>New York</b><span>Yellow cab</span></figcaption></figure>
+      <figure class="shot" style="--ar:0.7753; --d:180" data-reveal><div class="shot__img"><img src="assets/photos/nyc-flatiron-sm.webp" srcset="assets/photos/nyc-flatiron-sm.webp 775w, assets/photos/nyc-flatiron.webp 1551w" sizes="(max-width:700px) 100vw, 20vw" alt="The Flatiron Building against a blue sky" loading="lazy"></div><figcaption><b>New York</b><span>Flatiron</span></figcaption></figure>
+    </div>
+    <div class="g-row">
+      <figure class="shot" style="--ar:1.5; --d:0" data-reveal><div class="shot__img"><img src="assets/photos/nyc-signal-sm.webp" srcset="assets/photos/nyc-signal-sm.webp 1000w, assets/photos/nyc-signal.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A yellow traffic signal in front of a red brick facade" loading="lazy"></div><figcaption><b>New York</b><span>Traffic signal</span></figcaption></figure>
+      <figure class="shot" style="--ar:0.6665; --d:90" data-reveal><div class="shot__img"><img src="assets/photos/nyc-cab-tower-sm.webp" srcset="assets/photos/nyc-cab-tower-sm.webp 667w, assets/photos/nyc-cab-tower.webp 1333w" sizes="(max-width:700px) 100vw, 20vw" alt="A yellow cab under trees with towers behind" loading="lazy"></div><figcaption><b>New York</b><span>Cab and tower</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.5; --d:180" data-reveal><div class="shot__img"><img src="assets/photos/nyc-umbrellas-sm.webp" srcset="assets/photos/nyc-umbrellas-sm.webp 1000w, assets/photos/nyc-umbrellas.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="Yellow umbrellas over a lawn between Manhattan buildings" loading="lazy"></div><figcaption><b>New York</b><span>Yellow umbrellas</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────── CONTACT ───────────── -->
+<footer class="contact" id="contact">
+  <div class="contact__in">
+    <p class="eyebrow" data-reveal>Contact</p>
+    <h2 data-split>Let&rsquo;s <em class="ink">talk.</em></h2>
+    <div class="contact__grid">
+      <p class="contact__note" data-reveal>I&rsquo;m always glad to talk about reinforcement learning, multi-agent systems and decision-making. I&rsquo;m also open to research internships for summer 2027.</p>
+      <div class="contact__links" data-reveal style="--d:120">
+        <button class="mail" id="mail" type="button" data-copy="czhang48@ncsu.edu" data-cursor="Copy">czhang48@ncsu.edu</button>
+        <div class="contact__row">
+          <a href="mailto:czhang48@ncsu.edu" data-magnetic>Email <span>↗</span></a>
+          <a href="https://scholar.google.com/citations?user=R2Ls-r0AAAAJ&amp;hl=en" target="_blank" rel="noopener" data-magnetic>Google Scholar <span>↗</span></a>
+          <a href="https://www.linkedin.com/in/cheng-zhang-0ba57b315" target="_blank" rel="noopener" data-magnetic>LinkedIn <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>&copy; 2026 Cheng Zhang</span>
+    <span>Raleigh, NC · <span id="clock">--:--</span></span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/swarm.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
