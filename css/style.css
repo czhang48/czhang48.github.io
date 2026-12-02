@@ -83,6 +83,11 @@ em { font-style: italic; }
   transform-origin: 0 0; scale: 0; transition: scale .55s var(--ease);
 }
 .cursor.on .cursor__in { scale: 1; }
+/* on touch it should arrive quickly and leave at once */
+@media (hover: none), (pointer: coarse) {
+  .cursor__in { transition-duration: .16s; }
+  .cursor.on .cursor__in { transition-duration: .28s; }
+}
 /* the body: a soft five-lobed shape whose outline is redrawn every frame (see main.js) */
 .cursor svg { position: absolute; inset: -14%; width: 128%; height: 128%; max-width: none; overflow: visible; }
 .cursor path { fill: var(--accent); }

@@ -138,18 +138,25 @@
     document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
   }
 
-  /* ── touch: there is no hover, so the label pops up above the finger for a moment on tap ── */
+  /* ── touch: there is no hover, so the label pops up above the finger while it is down
+     and goes away as soon as the finger lifts (a quick tap still shows it for a beat) ── */
   if (!fine && cursor) {
-    let hideT;
+    let hideT, downAt = 0;
+    const hide = () => {
+      clearTimeout(hideT);
+      hideT = setTimeout(() => cursor.classList.remove('on'), Math.max(60, 260 - (performance.now() - downAt)));
+    };
     document.addEventListener('pointerdown', e => {
       const el = e.target.closest && e.target.closest('[data-cursor]');
       if (!el) return;
       cursorLabel.textContent = el.dataset.cursor;
       const x = Math.max(-10, Math.min(innerWidth - 98, e.clientX - 54)), y = Math.max(-10, e.clientY - 118);
       cursor.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
-      cursor.classList.add('on');
-      clearTimeout(hideT); hideT = setTimeout(() => cursor.classList.remove('on'), 1100);
+      cursor.classList.add('on'); downAt = performance.now();
+      clearTimeout(hideT); hideT = setTimeout(() => cursor.classList.remove('on'), 1500);   // safety net
     }, { passive: true });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, hide, { passive: true }));
+    addEventListener('scroll', hide, { passive: true });
   }
 
   /* ── photo viewer ── */
