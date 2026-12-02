@@ -75,17 +75,21 @@ em { font-style: italic; }
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
   /* sits just below-right of the pointer so it never covers what is being read */
-  width: 68px; height: 68px; margin: 16px 0 0 16px;
+  width: 72px; height: 72px; margin: 18px 0 0 18px;
   will-change: transform;
 }
-.cursor span {
-  display: grid; place-items: center; width: 100%; height: 100%;
-  border-radius: 50%; background: var(--accent); color: var(--ink);
-  font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
-  transform-origin: 0 0;
-  scale: 0; transition: scale .5s var(--ease);
+.cursor__in {
+  position: relative; width: 100%; height: 100%; display: grid; place-items: center;
+  transform-origin: 0 0; scale: 0; transition: scale .55s var(--ease);
 }
-.cursor.on span { scale: 1; }
+.cursor.on .cursor__in { scale: 1; }
+/* the body: a soft five-lobed shape whose outline is redrawn every frame (see main.js) */
+.cursor svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
+.cursor path { fill: var(--accent); }
+.cursor span {
+  position: relative; color: var(--ink);
+  font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+}
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
 /* ── nav ── */

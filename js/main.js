@@ -108,6 +108,26 @@
 
   /* ── cursor label ── */
   const cursor = $('.cursor'), cursorLabel = cursor && $('span', cursor);
+  // The label's body is a little sea creature: five soft lobes like a starfish, with slower
+  // ripples running round the rim the way a jellyfish bell pulses. Redrawn while it is showing.
+  const blob = $('#blob');
+  const TAU = Math.PI * 2;
+  function drawBlob(t) {
+    if (!blob) return;
+    const breathe = .075 + .03 * Math.sin(t * .0021);          // lobes swell and relax
+    const turn = t * .00045;                                    // the whole shape drifts round
+    let d = '';
+    for (let i = 0; i < 72; i++) {
+      const th = (i / 72) * TAU;
+      const r = 39 * (1
+        + breathe * Math.sin(5 * (th + turn))                   // the five arms
+        + .04 * Math.sin(3 * th - t * .0026)                    // a slow counter-ripple
+        + .022 * Math.sin(9 * th + t * .0041));                 // fine shimmer on the edge
+      d += (i ? 'L' : 'M') + (Math.cos(th) * r).toFixed(2) + ' ' + (Math.sin(th) * r).toFixed(2);
+    }
+    blob.setAttribute('d', d + 'Z');
+  }
+  drawBlob(0);
   const mouse = { x: innerWidth / 2, y: innerHeight * .4, cx: innerWidth / 2, cy: innerHeight * .4, seen: false };
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.seen = true; }, { passive: true });
   if (fine && cursor) {
@@ -230,6 +250,7 @@
     if (fine && cursor) {
       mouse.cx = lerp(mouse.cx, mouse.x, .16); mouse.cy = lerp(mouse.cy, mouse.y, .16);
       cursor.style.transform = `translate3d(${mouse.cx}px, ${mouse.cy}px, 0)`;
+      if (!reduce && cursor.classList.contains('on')) drawBlob(t);
     }
 
     // wall: each snapshot swells and straightens as the cursor comes near
