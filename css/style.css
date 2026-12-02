@@ -428,6 +428,18 @@ em.ink::after {
 .js em.ink::after { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s var(--ease-io) .55s; }
 .js em.ink.in::after { clip-path: inset(0 0 0 0); }
 
+/* ── every text link reads as a link: an amber underline that darkens on hover ── */
+.hero__statement a, .hero__body a, .hero__facts a, .pub h3 a, .rows p a, .sec-note a {
+  background: none; border-bottom: 0; padding-bottom: 0;
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: .2em;
+  transition: color .3s, text-decoration-color .3s;
+}
+.hero__statement a:hover, .hero__body a:hover, .hero__facts a:hover, .pub h3 a:hover, .rows p a:hover, .sec-note a:hover {
+  color: var(--accent-deep); text-decoration-color: var(--accent-deep); background: none;
+}
+.rows p a { color: inherit; }
+.rows--path p a { color: var(--ink); }
+
 /* ── reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; transition-delay: 0s !important; }
