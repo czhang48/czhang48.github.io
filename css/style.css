@@ -84,13 +84,12 @@ em { font-style: italic; }
 }
 .cursor.on .cursor__in { scale: 1; }
 /* the body: a soft five-lobed shape whose outline is redrawn every frame (see main.js) */
-.cursor svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
+.cursor svg { position: absolute; inset: -14%; width: 128%; height: 128%; max-width: none; overflow: visible; }
 .cursor path { fill: var(--accent); }
 .cursor span {
   position: relative; color: var(--ink);
   font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
 }
-@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
 /* ── nav ── */
 .nav {
@@ -440,6 +439,20 @@ em.ink::after {
   transition: background-size .7s var(--ease), color .3s;
 }
 .hero__statement a:hover, .hero__body a:hover, .hero__facts a:hover, .rows p a:hover, .sec-note a:hover { background-size: 100% 1.5px; }
+
+/* ── photo viewer: click or tap any photo to see it large ── */
+.pin, .shot__img { cursor: zoom-in; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 4vmin;
+  background: rgba(20, 20, 19, .9); opacity: 0; pointer-events: none; transition: opacity .35s ease; cursor: zoom-out;
+}
+.lightbox.on { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  width: auto; height: auto; max-width: 100%; max-height: 90vh; max-height: 90svh;
+  border: 6px solid #fff; border-radius: 4px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6);
+  transform: scale(.94); transition: transform .5s var(--ease);
+}
+.lightbox.on img { transform: none; }
 
 /* ── reduced motion ── */
 @media (prefers-reduced-motion: reduce) {

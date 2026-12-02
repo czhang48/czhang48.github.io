@@ -13,13 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201e">
+<link rel="stylesheet" href="css/style.css?v=20261201f">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""></div>
 <div class="cursor" aria-hidden="true"><div class="cursor__in"><svg viewBox="-50 -50 100 100"><path id="blob"/></svg><span></span></div></div>
 
 <header class="nav" id="nav">
@@ -318,19 +319,19 @@
   </div>
   <div class="g-rows">
     <div class="g-row">
-      <figure class="shot" style="--ar:1.5; --d:0" data-reveal><div class="shot__img"><img src="assets/photos/bangkok-traffic-sm.webp" srcset="assets/photos/bangkok-traffic-sm.webp 1000w, assets/photos/bangkok-traffic.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="Rush-hour traffic filling a wide Bangkok avenue" loading="lazy"></div><figcaption><b>Bangkok</b><span>Rush hour</span></figcaption></figure>
-      <figure class="shot" style="--ar:1.293; --d:90" data-reveal><div class="shot__img"><img src="assets/photos/bangkok-scooter-sm.webp" srcset="assets/photos/bangkok-scooter-sm.webp 1000w, assets/photos/bangkok-scooter.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A rider on a green scooter passing a pink wall" loading="lazy"></div><figcaption><b>Bangkok</b><span>Scooter, pink wall</span></figcaption></figure>
-      <figure class="shot" style="--ar:0.6665; --d:180" data-reveal><div class="shot__img"><img src="assets/photos/bangkok-delivery-sm.webp" srcset="assets/photos/bangkok-delivery-sm.webp 667w, assets/photos/bangkok-delivery.webp 1333w" sizes="(max-width:700px) 100vw, 20vw" alt="A motorbike stacked high with yellow boxes" loading="lazy"></div><figcaption><b>Bangkok</b><span>Delivery</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.5; --d:0" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/bangkok-traffic-sm.webp" srcset="assets/photos/bangkok-traffic-sm.webp 1000w, assets/photos/bangkok-traffic.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="Rush-hour traffic filling a wide Bangkok avenue" loading="lazy"></div><figcaption><b>Bangkok</b><span>Rush hour</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.293; --d:90" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/bangkok-scooter-sm.webp" srcset="assets/photos/bangkok-scooter-sm.webp 1000w, assets/photos/bangkok-scooter.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A rider on a green scooter passing a pink wall" loading="lazy"></div><figcaption><b>Bangkok</b><span>Scooter, pink wall</span></figcaption></figure>
+      <figure class="shot" style="--ar:0.6665; --d:180" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/bangkok-delivery-sm.webp" srcset="assets/photos/bangkok-delivery-sm.webp 667w, assets/photos/bangkok-delivery.webp 1333w" sizes="(max-width:700px) 100vw, 20vw" alt="A motorbike stacked high with yellow boxes" loading="lazy"></div><figcaption><b>Bangkok</b><span>Delivery</span></figcaption></figure>
     </div>
     <div class="g-row">
-      <figure class="shot" style="--ar:1.48; --d:0" data-reveal><div class="shot__img"><img src="assets/photos/nyc-skyline-sm.webp" srcset="assets/photos/nyc-skyline-sm.webp 1000w, assets/photos/nyc-skyline.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="The Lower Manhattan skyline across the water" loading="lazy"></div><figcaption><b>New York</b><span>Lower Manhattan</span></figcaption></figure>
-      <figure class="shot" style="--ar:1.5; --d:90" data-reveal><div class="shot__img"><img src="assets/photos/nyc-taxi-sm.webp" srcset="assets/photos/nyc-taxi-sm.webp 1000w, assets/photos/nyc-taxi.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A yellow taxi passing through the frame" loading="lazy"></div><figcaption><b>New York</b><span>Yellow cab</span></figcaption></figure>
-      <figure class="shot" style="--ar:0.7753; --d:180" data-reveal><div class="shot__img"><img src="assets/photos/nyc-flatiron-sm.webp" srcset="assets/photos/nyc-flatiron-sm.webp 775w, assets/photos/nyc-flatiron.webp 1551w" sizes="(max-width:700px) 100vw, 20vw" alt="The Flatiron Building against a blue sky" loading="lazy"></div><figcaption><b>New York</b><span>Flatiron</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.48; --d:0" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/nyc-skyline-sm.webp" srcset="assets/photos/nyc-skyline-sm.webp 1000w, assets/photos/nyc-skyline.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="The Lower Manhattan skyline across the water" loading="lazy"></div><figcaption><b>New York</b><span>Lower Manhattan</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.5; --d:90" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/nyc-taxi-sm.webp" srcset="assets/photos/nyc-taxi-sm.webp 1000w, assets/photos/nyc-taxi.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A yellow taxi passing through the frame" loading="lazy"></div><figcaption><b>New York</b><span>Yellow cab</span></figcaption></figure>
+      <figure class="shot" style="--ar:0.7753; --d:180" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/nyc-flatiron-sm.webp" srcset="assets/photos/nyc-flatiron-sm.webp 775w, assets/photos/nyc-flatiron.webp 1551w" sizes="(max-width:700px) 100vw, 20vw" alt="The Flatiron Building against a blue sky" loading="lazy"></div><figcaption><b>New York</b><span>Flatiron</span></figcaption></figure>
     </div>
     <div class="g-row">
-      <figure class="shot" style="--ar:1.5; --d:0" data-reveal><div class="shot__img"><img src="assets/photos/nyc-signal-sm.webp" srcset="assets/photos/nyc-signal-sm.webp 1000w, assets/photos/nyc-signal.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A yellow traffic signal in front of a red brick facade" loading="lazy"></div><figcaption><b>New York</b><span>Traffic signal</span></figcaption></figure>
-      <figure class="shot" style="--ar:0.6665; --d:90" data-reveal><div class="shot__img"><img src="assets/photos/nyc-cab-tower-sm.webp" srcset="assets/photos/nyc-cab-tower-sm.webp 667w, assets/photos/nyc-cab-tower.webp 1333w" sizes="(max-width:700px) 100vw, 20vw" alt="A yellow cab under trees with towers behind" loading="lazy"></div><figcaption><b>New York</b><span>Cab and tower</span></figcaption></figure>
-      <figure class="shot" style="--ar:1.5; --d:180" data-reveal><div class="shot__img"><img src="assets/photos/nyc-umbrellas-sm.webp" srcset="assets/photos/nyc-umbrellas-sm.webp 1000w, assets/photos/nyc-umbrellas.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="Yellow umbrellas over a lawn between Manhattan buildings" loading="lazy"></div><figcaption><b>New York</b><span>Yellow umbrellas</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.5; --d:0" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/nyc-signal-sm.webp" srcset="assets/photos/nyc-signal-sm.webp 1000w, assets/photos/nyc-signal.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="A yellow traffic signal in front of a red brick facade" loading="lazy"></div><figcaption><b>New York</b><span>Traffic signal</span></figcaption></figure>
+      <figure class="shot" style="--ar:0.6665; --d:90" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/nyc-cab-tower-sm.webp" srcset="assets/photos/nyc-cab-tower-sm.webp 667w, assets/photos/nyc-cab-tower.webp 1333w" sizes="(max-width:700px) 100vw, 20vw" alt="A yellow cab under trees with towers behind" loading="lazy"></div><figcaption><b>New York</b><span>Cab and tower</span></figcaption></figure>
+      <figure class="shot" style="--ar:1.5; --d:180" data-reveal><div class="shot__img" data-cursor="View"><img src="assets/photos/nyc-umbrellas-sm.webp" srcset="assets/photos/nyc-umbrellas-sm.webp 1000w, assets/photos/nyc-umbrellas.webp 2000w" sizes="(max-width:700px) 100vw, 42vw" alt="Yellow umbrellas over a lawn between Manhattan buildings" loading="lazy"></div><figcaption><b>New York</b><span>Yellow umbrellas</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -361,8 +362,8 @@
   </div>
 </footer>
 
-<script src="js/vendor/lenis.min.js?v=20261201e"></script>
-<script src="js/swarm.js?v=20261201e"></script>
-<script src="js/main.js?v=20261201e"></script>
+<script src="js/vendor/lenis.min.js?v=20261201f"></script>
+<script src="js/swarm.js?v=20261201f"></script>
+<script src="js/main.js?v=20261201f"></script>
 </body>
 </html>

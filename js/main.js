@@ -138,6 +138,42 @@
     document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
   }
 
+  /* ── touch: there is no hover, so the label pops up above the finger for a moment on tap ── */
+  if (!fine && cursor) {
+    let hideT;
+    document.addEventListener('pointerdown', e => {
+      const el = e.target.closest && e.target.closest('[data-cursor]');
+      if (!el) return;
+      cursorLabel.textContent = el.dataset.cursor;
+      const x = Math.max(-10, Math.min(innerWidth - 98, e.clientX - 54)), y = Math.max(-10, e.clientY - 118);
+      cursor.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
+      cursor.classList.add('on');
+      clearTimeout(hideT); hideT = setTimeout(() => cursor.classList.remove('on'), 1100);
+    }, { passive: true });
+  }
+
+  /* ── photo viewer ── */
+  const lightbox = $('#lightbox');
+  if (lightbox) {
+    const big = $('img', lightbox);
+    const open = (src, alt) => {
+      big.src = src; big.alt = alt || '';
+      lightbox.classList.add('on'); lightbox.setAttribute('aria-hidden', 'false');
+      if (cursor) cursor.classList.remove('on');
+      if (lenis) lenis.stop();
+    };
+    const close = () => {
+      lightbox.classList.remove('on'); lightbox.setAttribute('aria-hidden', 'true');
+      if (lenis) lenis.start();
+    };
+    $$('.pin, .shot__img').forEach(el => el.addEventListener('click', () => {
+      const img = $('img', el);
+      if (img) open((img.currentSrc || img.src).replace('-sm.webp', '.webp'), img.alt);
+    }));
+    lightbox.addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  }
+
   /* ── magnetic links ── */
   if (fine && !reduce) $$('[data-magnetic]').forEach(el => {
     el.addEventListener('pointermove', e => {
@@ -250,8 +286,8 @@
     if (fine && cursor) {
       mouse.cx = lerp(mouse.cx, mouse.x, .16); mouse.cy = lerp(mouse.cy, mouse.y, .16);
       cursor.style.transform = `translate3d(${mouse.cx}px, ${mouse.cy}px, 0)`;
-      if (!reduce && cursor.classList.contains('on')) drawBlob(t);
     }
+    if (cursor && !reduce && cursor.classList.contains('on')) drawBlob(t);
 
     // wall: each snapshot swells and straightens as the cursor comes near
     if (pins.length && fine && !reduce && y < vh) {
