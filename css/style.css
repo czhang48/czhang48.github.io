@@ -143,7 +143,6 @@ em { font-style: italic; }
   padding: clamp(92px, 12vh, 124px) var(--pad) clamp(18px, 2.6vh, 28px);
 }
 .hero__grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 84px); align-items: center; }
-.hero__text .eyebrow { margin-bottom: clamp(10px, 1.4vh, 16px); }
 .hero__name {
   font: 300 clamp(52px, 6.6vw, 96px)/.98 var(--serif);
   letter-spacing: -.035em;
@@ -217,7 +216,6 @@ em { font-style: italic; }
      so part of it is already visible on the first screen (desktop order is untouched) */
   .hero__grid { grid-template-columns: 1fr; gap: 0; }
   .hero__text { display: contents; }
-  .hero__text > .eyebrow { order: 1; }
   .hero__name { order: 2; }
   .hero__statement { order: 3; }
   .hero__body { order: 4; }
