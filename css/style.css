@@ -213,7 +213,18 @@ em { font-style: italic; }
 .hud__msg { color: var(--accent-deep); margin-left: auto; transition: opacity .4s; }
 @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
 @media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+  /* narrow screens: one column, and the photo wall moves up between the intro and the facts
+     so part of it is already visible on the first screen (desktop order is untouched) */
+  .hero__grid { grid-template-columns: 1fr; gap: 0; }
+  .hero__text { display: contents; }
+  .hero__text > .eyebrow { order: 1; }
+  .hero__name { order: 2; }
+  .hero__statement { order: 3; }
+  .hero__body { order: 4; }
+  .wall { order: 5; margin: 30px 0 14px; }
+  .hero__facts { order: 6; }
+  .hero__links { order: 7; }
+  .hero__inner { padding-top: 88px; }
   .hero__canvas { -webkit-mask-image: linear-gradient(rgba(0,0,0,.16) 0 46%, #000 70%, transparent); mask-image: linear-gradient(rgba(0,0,0,.16) 0 46%, #000 70%, transparent); }
   .wall { justify-self: center; max-width: 440px; }
   .hud__msg { margin-left: 0; flex-basis: 100%; }
