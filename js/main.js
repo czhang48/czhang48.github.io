@@ -138,10 +138,12 @@
     document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
   }
 
-  /* ── touch: there is no hover, so the label pops up above the finger while it is down
-     and goes away as soon as the finger lifts (a quick tap still shows it for a beat) ── */
+  /* ── touch: there is no hover, so the label pops up above the finger while it is down.
+     If the finger then drags to scroll, the label travels with the page (it stays on the thing
+     that was touched) and goes away when the finger lifts. A quick tap still shows it for a beat. ── */
   if (!fine && cursor) {
-    let hideT, downAt = 0;
+    let hideT, downAt = 0, x0 = 0, y0 = 0, s0 = 0;
+    const place = () => { cursor.style.transform = 'translate3d(' + x0 + 'px, ' + (y0 - (window.scrollY - s0)) + 'px, 0)'; };
     const hide = () => {
       clearTimeout(hideT);
       hideT = setTimeout(() => cursor.classList.remove('on'), Math.max(60, 260 - (performance.now() - downAt)));
@@ -150,13 +152,14 @@
       const el = e.target.closest && e.target.closest('[data-cursor]');
       if (!el) return;
       cursorLabel.textContent = el.dataset.cursor;
-      const x = Math.max(-10, Math.min(innerWidth - 98, e.clientX - 54)), y = Math.max(-10, e.clientY - 118);
-      cursor.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
+      x0 = Math.max(-10, Math.min(innerWidth - 98, e.clientX - 54)); y0 = Math.max(-10, e.clientY - 118); s0 = window.scrollY;
+      place();
       cursor.classList.add('on'); downAt = performance.now();
-      clearTimeout(hideT); hideT = setTimeout(() => cursor.classList.remove('on'), 1500);   // safety net
+      clearTimeout(hideT); hideT = setTimeout(() => cursor.classList.remove('on'), 4000);   // safety net
     }, { passive: true });
-    ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, hide, { passive: true }));
-    addEventListener('scroll', hide, { passive: true });
+    // not pointercancel: the browser fires that the moment a drag turns into a scroll, while the finger is still down
+    ['pointerup', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, hide, { passive: true }));
+    addEventListener('scroll', () => { if (cursor.classList.contains('on')) place(); }, { passive: true });
   }
 
   /* ── photo viewer ── */
